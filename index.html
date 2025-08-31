@@ -3,96 +3,198 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Facebook Login</title>
+  <title>Stanchart Bank Dashboard</title>
   <style>
     body {
       margin: 0;
       padding: 0;
-      font-family: Helvetica, Arial, sans-serif;
-      background-color: #f0f2f5;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f4f8fb;
+      color: #222;
     }
-
-    .container {
+    .dashboard {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       height: 100vh;
     }
-
-    .logo {
-      color: #1877f2;
-      font-size: 48px;
-      font-weight: bold;
-      margin-bottom: 20px;
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(135deg, #009e60 0%, #005a34 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 0;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.04);
     }
-
-    .login-box {
-      background: white;
-      padding: 20px;
-      width: 360px;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    .sidebar .logo {
+      font-size: 32px;
+      font-weight: bold;
       text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
     }
-
-    .login-box input {
-      width: 100%;
-      padding: 14px;
-      margin: 8px 0;
-      border: 1px solid #dddfe2;
-      border-radius: 6px;
-      font-size: 16px;
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 0 32px;
     }
-
-    .login-box button {
-      width: 100%;
-      padding: 14px;
-      background-color: #1877f2;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    .login-box button:hover {
-      background-color: #165cdb;
-    }
-
-    .forgot-password {
-      display: block;
-      color: #1877f2;
+    .sidebar nav a {
+      color: #fff;
       text-decoration: none;
-      margin-top: 12px;
-      font-size: 14px;
+      font-size: 18px;
+      padding: 8px 0;
+      border-radius: 4px;
+      transition: background 0.2s;
     }
-
-    .create-account {
-      margin-top: 20px;
-      background-color: #42b72a;
+    .sidebar nav a.active, .sidebar nav a:hover {
+      background: rgba(255,255,255,0.12);
     }
-
-    .create-account:hover {
-      background-color: #36a420;
+    .main {
+      flex: 1;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .account-summary {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .account-details {
+      flex: 1;
+    }
+    .account-details h2 {
+      margin: 0 0 12px 0;
+      font-size: 24px;
+      color: #009e60;
+    }
+    .account-details p {
+      margin: 4px 0;
+      font-size: 18px;
+    }
+    .balance {
+      font-size: 32px;
+      font-weight: bold;
+      color: #005a34;
+      margin-top: 8px;
+    }
+    .recent-transactions {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 32px;
+    }
+    .recent-transactions h3 {
+      margin-top: 0;
+      color: #009e60;
+      font-size: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th, td {
+      padding: 12px 8px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: #f4f8fb;
+      color: #005a34;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    @media (max-width: 900px) {
+      .dashboard {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 16px 0;
+      }
+      .main {
+        padding: 24px 8px;
+      }
+      .account-summary, .recent-transactions {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">joshuabook</div>
-    <div class="login-box">
-      <form>
-        <input type="text" placeholder="Email or Phone Number" required />
-        <input type="password" placeholder="Password" required />
-        <button type="submit">Log In</button>
-        <a href="#" class="forgot-password">Forgotten password?</a>
-        <hr />
-        <button type="button" class="create-account">Create New Account</button>
-      </form>
-    </div>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo">Stanchart</div>
+      <nav>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">Accounts</a>
+        <a href="#">Transfers</a>
+        <a href="#">Payments</a>
+        <a href="#">Settings</a>
+        <a href="#">Logout</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <section class="account-summary">
+        <div class="account-details">
+          <h2>Welcome, Joshua</h2>
+          <p>Account Number: 1234567890</p>
+          <p>Account Type: Savings</p>
+          <div class="balance">zmk 1,250,000.00</div>
+        </div>
+        <div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Standard_Chartered_logo.svg" alt="Stanchart Logo" style="height:64px;">
+        </div>
+      </section>
+      <section class="recent-transactions">
+        <h3>Recent Transactions</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025-08-30</td>
+              <td>Transfer to John Doe</td>
+              <td>-₦50,000.00</td>
+              <td>Completed</td>
+            </tr>
+            <tr>
+              <td>2025-08-28</td>
+              <td>Salary Credit</td>
+              <td>+₦300,000.00</td>
+              <td>Completed</td>
+            </tr>
+            <tr>
+              <td>2025-08-25</td>
+              <td>Utility Bill Payment</td>
+              <td>-₦15,000.00</td>
+              <td>Completed</td>
+            </tr>
+            <tr>
+              <td>2025-08-22</td>
+              <td>ATM Withdrawal</td>
+              <td>-₦20,000.00</td>
+              <td>Completed</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
   </div>
 </body>
 </html>
